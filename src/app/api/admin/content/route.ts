@@ -7,7 +7,7 @@ import type { SiteData } from "@/lib/types";
 export const dynamic = "force-dynamic";
 
 function revalidateAll() {
-  revalidateTag(SITE_DATA_CACHE_TAG);
+  revalidateTag(SITE_DATA_CACHE_TAG, { expire: 0 });
   revalidatePath("/");
   revalidatePath("/opengraph-image");
   revalidatePath("/icon");

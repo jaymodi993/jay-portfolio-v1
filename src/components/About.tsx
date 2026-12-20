@@ -9,14 +9,10 @@ function Counter({ to }: { to: number }) {
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true });
   const reduce = useReducedMotion() ?? false;
-  const [n, setN] = useState(reduce ? to : 0);
+  const [n, setN] = useState(0);
 
   useEffect(() => {
-    if (!inView) return;
-    if (reduce) {
-      setN(to);
-      return;
-    }
+    if (!inView || reduce) return;
     let raf = 0;
     const t0 = performance.now();
     const step = (t: number) => {
@@ -28,7 +24,7 @@ function Counter({ to }: { to: number }) {
     return () => cancelAnimationFrame(raf);
   }, [inView, to, reduce]);
 
-  return <span ref={ref}>{n}</span>;
+  return <span ref={ref}>{reduce ? to : n}</span>;
 }
 
 function resolveStatValue(stat: StatItem, data: SiteData): number {

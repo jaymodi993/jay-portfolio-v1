@@ -1,11 +1,38 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 import { Monitor, Moon, Sun } from "lucide-react";
 
 export type ThemeMode = "dark" | "light" | "system";
 
 const STORAGE_KEY = "jay-portfolio-theme";
+const listeners = new Set<() => void>();
+
+function readStoredMode(): ThemeMode {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw === "light" || raw === "dark" || raw === "system") return raw;
+  } catch {
+    // ignore storage errors
+  }
+  return "dark";
+}
+
+function subscribeTheme(onStoreChange: () => void): () => void {
+  listeners.add(onStoreChange);
+  const onStorage = (e: StorageEvent) => {
+    if (e.key === STORAGE_KEY) onStoreChange();
+  };
+  window.addEventListener("storage", onStorage);
+  return () => {
+    listeners.delete(onStoreChange);
+    window.removeEventListener("storage", onStorage);
+  };
+}
+
+function emitThemeChange() {
+  listeners.forEach((fn) => fn());
+}
 
 function resolveTheme(mode: ThemeMode): "dark" | "light" {
   if (mode === "system") {
@@ -30,42 +57,26 @@ const OPTIONS: { mode: ThemeMode; label: string; Icon: typeof Moon }[] = [
 ];
 
 export default function ThemeToggle({ compact = false }: { compact?: boolean }) {
-  const [mode, setMode] = useState<ThemeMode>("dark");
-  const [mounted, setMounted] = useState(false);
+  const mode = useSyncExternalStore<ThemeMode>(subscribeTheme, readStoredMode, () => "dark");
 
   useEffect(() => {
-    setMounted(true);
-    let saved: ThemeMode = "dark";
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw === "light" || raw === "dark" || raw === "system") saved = raw;
-    } catch {
-      saved = "dark";
-    }
-    setMode(saved);
-    applyTheme(saved);
-
+    applyTheme(mode);
     const mq = window.matchMedia("(prefers-color-scheme: dark)");
     const onChange = () => {
-      try {
-        const cur = localStorage.getItem(STORAGE_KEY);
-        if (cur === "system") applyTheme("system");
-      } catch {
-        // ignore storage errors
-      }
+      if (readStoredMode() === "system") applyTheme("system");
     };
     mq.addEventListener("change", onChange);
     return () => mq.removeEventListener("change", onChange);
-  }, []);
+  }, [mode]);
 
   function select(next: ThemeMode) {
-    setMode(next);
     try {
       localStorage.setItem(STORAGE_KEY, next);
     } catch {
       // ignore storage errors
     }
     applyTheme(next);
+    emitThemeChange();
   }
 
   return (
@@ -77,7 +88,7 @@ export default function ThemeToggle({ compact = false }: { compact?: boolean }) 
       }`}
     >
       {OPTIONS.map(({ mode: m, label, Icon }) => {
-        const active = mounted ? mode === m : m === "dark";
+        const active = mode === m;
         return (
           <button
             key={m}

@@ -119,14 +119,7 @@ export default function CommandPalette({
   }, [items, query]);
 
   useEffect(() => {
-    setSelected(0);
-  }, [query, open]);
-
-  useEffect(() => {
-    if (!open) {
-      setQuery("");
-      return;
-    }
+    if (!open) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
       else if (e.key === "ArrowDown") {
@@ -163,7 +156,10 @@ export default function CommandPalette({
           <input
             autoFocus
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            onChange={(e) => {
+              setQuery(e.target.value);
+              setSelected(0);
+            }}
             placeholder="Jump to section, project, or action..."
             className="w-full bg-transparent text-sm text-slate-100 placeholder:text-slate-500 focus:outline-none"
           />

@@ -12,10 +12,7 @@ type TermCmd = "whoami" | "stack" | "certs" | "contact";
 function useTyped(words: string[], enabled: boolean): string {
   const [text, setText] = useState(words[0] ?? "");
   useEffect(() => {
-    if (!enabled || words.length === 0) {
-      setText(words[0] ?? "");
-      return;
-    }
+    if (!enabled || words.length === 0) return;
     let w = 0,
       c = 0,
       del = false;
@@ -38,7 +35,7 @@ function useTyped(words: string[], enabled: boolean): string {
     tick();
     return () => clearTimeout(t);
   }, [words, enabled]);
-  return text;
+  return enabled && words.length > 0 ? text : (words[0] ?? "");
 }
 
 export default function Hero({ data }: { data: SiteData }) {

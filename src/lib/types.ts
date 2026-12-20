@@ -21,6 +21,7 @@ export type SocialLinks = {
 
 export type ProfileData = {
   name: string;
+  logoText?: string;
   role: string;
   badgeText: string;
   tagline: string;

@@ -30,6 +30,7 @@ export function sanitizeHref(raw?: string | null): string {
 export const defaultSiteData: SiteData = {
   profile: {
     name: "Jay Modi",
+    logoText: "Jay Modi",
     role: "QA Tester & Software Support Engineer",
     badgeText: "Open to QA and support roles",
     tagline:
@@ -423,6 +424,10 @@ export function mergeSiteData(partial?: Partial<SiteData> | null): SiteData {
     profile: {
       ...d.profile,
       ...(partial.profile ?? {}),
+      logoText:
+        typeof partial.profile?.logoText === "string"
+          ? partial.profile.logoText
+          : d.profile.logoText,
       siteUrl: normalizeSiteUrl(partial.profile?.siteUrl ?? d.profile.siteUrl),
       photo: safePhoto,
       resumeUrl: safeResume,

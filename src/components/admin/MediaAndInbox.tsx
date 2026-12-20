@@ -54,8 +54,28 @@ export function MediaLibrary({
   }, [onNotify]);
 
   useEffect(() => {
-    void load();
-  }, [load]);
+    let active = true;
+    fetch("/api/admin/media", { cache: "no-store" })
+      .then(async (res) => {
+        const json = (await res.json()) as { ok?: boolean; assets?: MediaAsset[]; mode?: string; error?: string };
+        if (!active) return;
+        if (!res.ok || !json.ok) {
+          onNotify(json.error || "Failed to load media.", false);
+          return;
+        }
+        setAssets(json.assets ?? []);
+        setMode(json.mode ?? "");
+      })
+      .catch(() => {
+        if (active) onNotify("Failed to fetch media library.", false);
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [onNotify]);
 
   async function uploadFiles(files: FileList | null) {
     if (!files || files.length === 0) return;
@@ -254,8 +274,29 @@ export function MessagesInbox({
   }, [onNotify, onUnreadCount]);
 
   useEffect(() => {
-    void load();
-  }, [load]);
+    let active = true;
+    fetch("/api/admin/messages", { cache: "no-store" })
+      .then(async (res) => {
+        const json = (await res.json()) as { ok?: boolean; messages?: ContactMessage[]; error?: string };
+        if (!active) return;
+        if (!res.ok || !json.ok) {
+          onNotify(json.error || "Failed to load inbox.", false);
+          return;
+        }
+        const list = json.messages ?? [];
+        setMessages(list);
+        onUnreadCount?.(list.filter((m) => m.status === "unread").length);
+      })
+      .catch(() => {
+        if (active) onNotify("Network error loading inbox.", false);
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [onNotify, onUnreadCount]);
 
   async function setStatus(id: string, status: MessageStatus) {
     const res = await fetch("/api/admin/messages", {

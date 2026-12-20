@@ -52,6 +52,14 @@ export function ProfileEditor({
           <Field label="Full Name">
             <input value={profile.name} onChange={(e) => onProfile({ ...profile, name: e.target.value })} className={inputCls} />
           </Field>
+          <Field label="Navbar Logo Text" hint="Leave blank to use Full Name">
+            <input
+              value={profile.logoText ?? ""}
+              onChange={(e) => onProfile({ ...profile, logoText: e.target.value })}
+              placeholder={profile.name || "Jay Modi"}
+              className={inputCls}
+            />
+          </Field>
           <Field label="Role / Headline">
             <input value={profile.role} onChange={(e) => onProfile({ ...profile, role: e.target.value })} className={inputCls} />
           </Field>

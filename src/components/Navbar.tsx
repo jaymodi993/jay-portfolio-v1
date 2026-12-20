@@ -60,7 +60,7 @@ export default function Navbar({ data }: { data: SiteData }) {
             href="#top"
             className="shrink-0 text-xl font-bold tracking-tight transition hover:opacity-90 sm:text-2xl"
           >
-            {data.profile.name}
+            {(data.profile.logoText?.trim() || data.profile.name).replace(/\.+$/, "")}
             <span className="text-emerald-400">.</span>
           </a>
 

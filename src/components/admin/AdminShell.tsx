@@ -238,7 +238,7 @@ export default function AdminShell({
       <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col border-r border-slate-800 bg-slate-950/80 lg:flex">
         <div className="flex h-16 items-center gap-2.5 border-b border-slate-800 px-5">
           <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-emerald-500/40 bg-emerald-500/10 font-mono text-sm font-bold text-emerald-400">
-            {data.profile.name.slice(0, 1).toUpperCase()}
+            {(data.profile.logoText?.trim() || data.profile.name).slice(0, 1).toUpperCase()}
           </div>
           <div className="min-w-0">
             <p className="truncate text-sm font-semibold">Admin Studio</p>

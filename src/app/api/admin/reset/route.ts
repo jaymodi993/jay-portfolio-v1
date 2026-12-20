@@ -11,7 +11,7 @@ export async function POST() {
   }
   try {
     const result = await resetSiteData();
-    revalidateTag(SITE_DATA_CACHE_TAG);
+    revalidateTag(SITE_DATA_CACHE_TAG, { expire: 0 });
     revalidatePath("/");
     revalidatePath("/opengraph-image");
     revalidatePath("/icon");

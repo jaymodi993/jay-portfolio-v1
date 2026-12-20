@@ -1,10 +1,10 @@
 # Jay Modi — Portfolio & Admin Studio
 
-Interactive personal portfolio website with a **Vercel-style Projects dashboard**, **Supabase-backed CMS backend**, and a password-protected **`/admin` Studio** where every text field, section toggle, SEO setting, resume PDF, and image can be edited live. Built with **Next.js 15 (App Router)**, **TypeScript**, **Tailwind CSS**, **Framer Motion**, **Resend**, and **Supabase REST/Storage APIs** (zero extra database SDK dependencies).
+Interactive personal portfolio website with a **Vercel-style Projects dashboard**, **Supabase-backed CMS backend**, and a password-protected **`/admin` Studio** where every text field, section toggle, SEO setting, resume PDF, and image can be edited live. Built with **Next.js 16 (App Router)**, **TypeScript**, **Tailwind CSS**, **Framer Motion**, **Resend**, and **Supabase REST/Storage APIs** (zero extra database SDK dependencies).
 
 Live Site: [jaymodi993.vercel.app](https://jaymodi993.vercel.app) · Repository: [github.com/jaymodi993/jay-portfolio-v1](https://github.com/jaymodi993/jay-portfolio-v1)
 
-![Next.js](https://img.shields.io/badge/Next.js-15.5.31-000000?logo=nextdotjs&logoColor=white)
+![Next.js](https://img.shields.io/badge/Next.js-16.5.3-000000?logo=nextdotjs&logoColor=white)
 ![React](https://img.shields.io/badge/React-18.3-61DAFB?logo=react&logoColor=020617)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.6-3178C6?logo=typescript&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.4-06B6D4?logo=tailwindcss&logoColor=white)
@@ -129,7 +129,7 @@ npx tsc --noEmit     # TypeScript check
 ## Notes
 
 - Upload your real CV through **Admin Studio → Profile & Hero → Resume PDF** (or add `public/resume.pdf`).
-- Runs on **Next.js 15.5.31** and **ESLint 9** (flat config in `eslint.config.mjs`) with patched security fixes and zero Edge runtime warnings.
+- Runs on **Next.js 16.5.3** and **ESLint 10** (native flat config in `eslint.config.mjs`) with zero known npm vulnerabilities and zero Edge runtime warnings.
 
 ---
 
