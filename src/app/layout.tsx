@@ -25,7 +25,9 @@ export async function generateMetadata(): Promise<Metadata> {
       follow: true,
       googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
     },
-    verification: { google: process.env.GOOGLE_SITE_VERIFICATION },
+    verification: {
+      google: process.env.GOOGLE_SITE_VERIFICATION || "GUooBiXWLMgDZE-LYn3tgNwVU8oivv6qxxITOryT5Gs",
+    },
     openGraph: {
       title: `${seo.ogTitle} | ${seo.ogSubtitle}`,
       description: seo.metaDescription,
