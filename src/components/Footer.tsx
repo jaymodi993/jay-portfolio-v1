@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUp, Github, Linkedin, Lock, Mail } from "lucide-react";
+import { ArrowUp, Github, Instagram, Linkedin, Lock, Mail } from "lucide-react";
 import type { ProfileData, SocialLinks } from "@/lib/types";
 
 export default function Footer({
@@ -19,13 +19,18 @@ export default function Footer({
         </p>
         <div className="flex flex-wrap items-center gap-4">
           {links.github && (
-            <a href={links.github} aria-label="GitHub" target="_blank" rel="noopener noreferrer" className="hover:text-emerald-400">
+            <a href={links.github} aria-label="GitHub" target="_blank" rel="me noopener noreferrer" className="hover:text-emerald-400">
               <Github size={18} />
             </a>
           )}
           {links.linkedin && (
-            <a href={links.linkedin} aria-label="LinkedIn" target="_blank" rel="noopener noreferrer" className="hover:text-emerald-400">
+            <a href={links.linkedin} aria-label="LinkedIn" target="_blank" rel="me noopener noreferrer" className="hover:text-emerald-400">
               <Linkedin size={18} />
+            </a>
+          )}
+          {links.instagram && (
+            <a href={links.instagram} aria-label="Instagram" target="_blank" rel="me noopener noreferrer" className="hover:text-emerald-400">
+              <Instagram size={18} />
             </a>
           )}
           {links.email && (

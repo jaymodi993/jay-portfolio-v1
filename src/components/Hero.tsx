@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { motion, useMotionValue, useReducedMotion, useSpring } from "framer-motion";
-import { Check, Copy, Download, Github, Linkedin, Mail, MapPin } from "lucide-react";
+import { Check, Copy, Download, Github, Instagram, Linkedin, Mail, MapPin } from "lucide-react";
 import { isExternalImage } from "@/lib/default-data";
 import type { SiteData } from "@/lib/types";
 
@@ -60,6 +60,7 @@ export default function Hero({ data }: { data: SiteData }) {
   const icons = [
     { href: links.github, label: "GitHub", Icon: Github },
     { href: links.linkedin, label: "LinkedIn", Icon: Linkedin },
+    { href: links.instagram ?? "", label: "Instagram", Icon: Instagram },
     { href: `mailto:${links.email}`, label: "Email", Icon: Mail },
   ].filter((i) => i.href);
 
@@ -141,7 +142,7 @@ export default function Hero({ data }: { data: SiteData }) {
                 href={href}
                 aria-label={label}
                 target={href.startsWith("http") ? "_blank" : undefined}
-                rel="noopener noreferrer"
+                rel={href.startsWith("http") ? "me noopener noreferrer" : undefined}
                 className="rounded-md p-2.5 text-slate-400 transition hover:text-emerald-400"
               >
                 <Icon size={20} />

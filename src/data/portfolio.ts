@@ -30,7 +30,7 @@ const siteUrl = rawSiteUrl
   ? /^https?:\/\//i.test(rawSiteUrl)
     ? rawSiteUrl
     : `https://${rawSiteUrl}`
-  : "https://jaymodi-portfolio.netlify.app";
+  : "https://jaymodi993.vercel.app";
 
 export const portfolio = {
   name: "Jay Modi",
@@ -68,7 +68,7 @@ export const portfolio = {
         "The site you are on: a responsive one-page portfolio with a working contact form.",
       tech: ["Next.js", "TypeScript", "Tailwind CSS"],
       github: "https://github.com/jaymodi993/portfolio-Test",
-      live: "https://jaymodi-portfolio.netlify.app",
+      live: "https://jaymodi993.vercel.app",
     },
   ] satisfies Project[],
   certificates: [

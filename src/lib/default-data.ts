@@ -1,6 +1,6 @@
 import type { SiteData } from "@/lib/types";
 
-const DEFAULT_SITE_URL = "https://jaymodi-portfolio.netlify.app";
+const DEFAULT_SITE_URL = "https://jaymodi993.vercel.app";
 
 export function normalizeSiteUrl(raw?: string | null): string {
   const cleaned = typeof raw === "string" ? raw.trim().replace(/\/+$/, "") : "";
@@ -56,6 +56,7 @@ export const defaultSiteData: SiteData = {
   links: {
     github: "https://github.com/jaymodi993",
     linkedin: "https://www.linkedin.com/in/jaymodi993",
+    instagram: "https://www.instagram.com/jaymodi993",
     email: "jaymodi993@gmail.com",
     twitter: "",
     website: "",
@@ -64,8 +65,10 @@ export const defaultSiteData: SiteData = {
     metaTitle: "Jay Modi | QA Tester & Software Support Engineer, Gujarat",
     titleTemplate: "%s | Jay Modi",
     metaDescription:
-      "Jay Modi is a QA tester and software support engineer in Gujarat, India. Manual testing, bug reporting, SQL, technical support and React / ASP.NET Core web development.",
+      "Jay Modi (jaymodi993) is a QA tester and software support engineer in Gujarat, India. Manual testing, bug reporting, SQL, technical support and React / ASP.NET Core web development.",
     keywords: [
+      "Jay Modi",
+      "jaymodi993",
       "QA tester",
       "manual testing",
       "software tester",
@@ -77,7 +80,6 @@ export const defaultSiteData: SiteData = {
       "ASP.NET Core",
       "Gujarat",
       "Ahmedabad",
-      "Jay Modi",
     ],
     ogTitle: "Jay Modi",
     ogSubtitle: "QA Tester & Software Support Engineer",
@@ -164,7 +166,7 @@ export const defaultSiteData: SiteData = {
       branch: "main",
       commitMessage: "feat: add Supabase admin CMS and Vercel-style project cards",
       updatedAt: "Today",
-      domainLabel: "jaymodi-portfolio.netlify.app",
+      domainLabel: "jaymodi993.vercel.app",
       previewImage: "",
       tech: ["Next.js", "TypeScript", "Tailwind CSS", "Supabase"],
       highlights: [
@@ -174,7 +176,7 @@ export const defaultSiteData: SiteData = {
         "SEO set up with metadata, sitemap, structured data and Edge OG image",
       ],
       github: "https://github.com/jaymodi993/jay-portfolio-v1",
-      live: "https://jaymodi-portfolio.netlify.app",
+      live: "https://jaymodi993.vercel.app",
     },
     {
       id: "prj-hospital",
@@ -435,6 +437,7 @@ export function mergeSiteData(partial?: Partial<SiteData> | null): SiteData {
       ...(partial.links ?? {}),
       github: sanitizeHref(partial.links?.github ?? d.links.github),
       linkedin: sanitizeHref(partial.links?.linkedin ?? d.links.linkedin),
+      instagram: sanitizeHref(partial.links?.instagram ?? d.links.instagram),
       twitter: sanitizeHref(partial.links?.twitter ?? d.links.twitter),
       website: sanitizeHref(partial.links?.website ?? d.links.website),
     },

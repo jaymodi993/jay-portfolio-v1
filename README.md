@@ -2,7 +2,7 @@
 
 Interactive personal portfolio website with a **Vercel-style Projects dashboard**, **Supabase-backed CMS backend**, and a password-protected **`/admin` Studio** where every text field, section toggle, SEO setting, resume PDF, and image can be edited live. Built with **Next.js 14 (App Router)**, **TypeScript**, **Tailwind CSS**, **Framer Motion**, **Resend**, and **Supabase REST/Storage APIs** (zero extra database SDK dependencies).
 
-Live Site: [jaymodi-portfolio.netlify.app](https://jaymodi-portfolio.netlify.app) · Repository: [github.com/jaymodi993/jay-portfolio-v1](https://github.com/jaymodi993/jay-portfolio-v1)
+Live Site: [jaymodi993.vercel.app](https://jaymodi993.vercel.app) · Repository: [github.com/jaymodi993/jay-portfolio-v1](https://github.com/jaymodi993/jay-portfolio-v1)
 
 ![Next.js](https://img.shields.io/badge/Next.js-14.2.18-000000?logo=nextdotjs&logoColor=white)
 ![React](https://img.shields.io/badge/React-18.3-61DAFB?logo=react&logoColor=020617)
@@ -63,7 +63,7 @@ Copy-Item .env.example .env.local
 | `RESEND_API_KEY` | Optional | Resend API key for contact email notifications |
 | `CONTACT_TO_EMAIL` | Optional | Destination email for contact form notifications |
 | `CONTACT_FROM_EMAIL` | Optional | Verified sender (default: `Portfolio <onboarding@resend.dev>`) |
-| `NEXT_PUBLIC_SITE_URL` | Optional | Canonical URL (default: `https://jaymodi-portfolio.netlify.app`) |
+| `NEXT_PUBLIC_SITE_URL` | Optional | Canonical URL (default: `https://jaymodi993.vercel.app`) |
 | `GOOGLE_SITE_VERIFICATION` | Optional | Google Search Console verification meta tag |
 
 ### 3. Set up Supabase (one-time)
@@ -138,4 +138,5 @@ npx tsc --noEmit     # TypeScript check
 
 - **Email:** [jaymodi993@gmail.com](mailto:jaymodi993@gmail.com)
 - **LinkedIn:** [linkedin.com/in/jaymodi993](https://www.linkedin.com/in/jaymodi993)
+- **Instagram:** [instagram.com/jaymodi993](https://www.instagram.com/jaymodi993)
 - **GitHub:** [github.com/jaymodi993](https://github.com/jaymodi993)

@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import JsonLd from "@/components/JsonLd";
 import { getSiteData } from "@/lib/store";
 import "./globals.css";
@@ -10,6 +12,12 @@ const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono", displ
 export async function generateMetadata(): Promise<Metadata> {
   const data = await getSiteData();
   const { profile, seo } = data;
+  const parts = profile.name.trim().split(/\s+/);
+  const firstName = parts[0] || profile.name;
+  const lastName = parts.length > 1 ? parts.slice(1).join(" ") : undefined;
+  const handle =
+    data.links.instagram?.replace(/\/+$/, "").split("/").pop() ||
+    data.links.linkedin?.replace(/\/+$/, "").split("/").pop();
   return {
     metadataBase: new URL(profile.siteUrl),
     title: { default: seo.metaTitle, template: seo.titleTemplate || `%s | ${profile.name}` },
@@ -18,12 +26,21 @@ export async function generateMetadata(): Promise<Metadata> {
     keywords: seo.keywords,
     authors: [{ name: profile.name, url: profile.siteUrl }],
     creator: profile.name,
+    publisher: profile.name,
     category: "technology",
-    alternates: { canonical: "/" },
+    referrer: "origin-when-cross-origin",
+    formatDetection: { telephone: false, address: false, email: false },
+    alternates: { canonical: profile.siteUrl },
     robots: {
       index: true,
       follow: true,
-      googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
+      googleBot: {
+        index: true,
+        follow: true,
+        "max-video-preview": -1,
+        "max-image-preview": "large",
+        "max-snippet": -1,
+      },
     },
     verification: {
       google: process.env.GOOGLE_SITE_VERIFICATION || "GUooBiXWLMgDZE-LYn3tgNwVU8oivv6qxxITOryT5Gs",
@@ -34,6 +51,9 @@ export async function generateMetadata(): Promise<Metadata> {
       url: profile.siteUrl,
       siteName: `${profile.name} Portfolio`,
       type: "profile",
+      firstName,
+      lastName,
+      ...(handle ? { username: handle } : {}),
       locale: seo.locale || "en_IN",
       images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: `${seo.ogTitle} | ${seo.ogSubtitle}` }],
     },
@@ -74,6 +94,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         </a>
         <JsonLd data={data} />
         {children}
+        <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );

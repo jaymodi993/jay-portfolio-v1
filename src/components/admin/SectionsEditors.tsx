@@ -162,6 +162,9 @@ export function ProfileEditor({
           <Field label="LinkedIn URL">
             <input value={links.linkedin} onChange={(e) => onLinks({ ...links, linkedin: e.target.value })} className={inputCls} />
           </Field>
+          <Field label="Instagram URL">
+            <input value={links.instagram ?? ""} onChange={(e) => onLinks({ ...links, instagram: e.target.value })} placeholder="https://www.instagram.com/..." className={inputCls} />
+          </Field>
           <Field label="Twitter / X URL (optional)">
             <input value={links.twitter ?? ""} onChange={(e) => onLinks({ ...links, twitter: e.target.value })} placeholder="https://x.com/..." className={inputCls} />
           </Field>

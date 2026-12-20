@@ -13,6 +13,7 @@ export type ServiceIcon =
 export type SocialLinks = {
   github: string;
   linkedin: string;
+  instagram?: string;
   email: string;
   twitter?: string;
   website?: string;
