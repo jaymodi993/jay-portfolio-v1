@@ -1,0 +1,94 @@
+"use client";
+
+import { useState, useTransition, type FormEvent } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import { CheckCircle2, Loader2, Send, XCircle } from "lucide-react";
+import { sendContactEmail } from "@/app/actions";
+import { portfolio } from "@/data/portfolio";
+
+type Toast = { ok: boolean; message: string } | null;
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const field =
+  "w-full rounded-lg border border-slate-800 bg-slate-900/60 px-4 py-3 text-slate-100 placeholder:text-slate-600 focus:border-emerald-500 focus:outline-none";
+
+export default function Contact() {
+  const [pending, startTransition] = useTransition();
+  const [toast, setToast] = useState<Toast>(null);
+  const [errors, setErrors] = useState<Record<string, string>>({});
+
+  function show(t: Toast) {
+    setToast(t);
+    window.setTimeout(() => setToast(null), 5000);
+  }
+
+  function onSubmit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const form = e.currentTarget;
+    const data = new FormData(form);
+    const name = String(data.get("name") ?? "").trim();
+    const email = String(data.get("email") ?? "").trim();
+    const message = String(data.get("message") ?? "").trim();
+
+    const next: Record<string, string> = {};
+    if (name.length < 2) next.name = "Enter your name.";
+    if (!EMAIL_RE.test(email)) next.email = "Enter a valid email address.";
+    if (message.length < 10) next.message = "Write at least 10 characters.";
+    setErrors(next);
+    if (Object.keys(next).length > 0) return;
+
+    startTransition(async () => {
+      const res = await sendContactEmail({ name, email, message });
+      show(res);
+      if (res.ok) form.reset();
+    });
+  }
+
+  return (
+    <section id="contact" className="mx-auto max-w-5xl scroll-mt-16 px-6 py-20">
+      <h2 className="text-2xl font-bold">Contact</h2>
+      <p className="mt-3 max-w-xl text-slate-400">
+        I am open to QA, testing and software support roles. Send a message, or write to{" "}
+        <a className="text-emerald-400 hover:underline" href={`mailto:${portfolio.links.email}`}>{portfolio.links.email}</a>.
+      </p>
+      <form onSubmit={onSubmit} noValidate className="mt-8 max-w-xl space-y-5">
+        {(["name", "email", "message"] as const).map((id) => (
+          <div key={id}>
+            <label htmlFor={id} className="mb-1.5 block text-sm capitalize text-slate-300">{id}</label>
+            {id === "message" ? (
+              <textarea id={id} name={id} rows={5} className={field} placeholder="How can I help?" aria-invalid={!!errors[id]} />
+            ) : (
+              <input id={id} name={id} type={id === "email" ? "email" : "text"} className={field} placeholder={id === "email" ? "you@example.com" : "Your name"} aria-invalid={!!errors[id]} />
+            )}
+            {errors[id] && <p className="mt-1 text-sm text-red-400">{errors[id]}</p>}
+          </div>
+        ))}
+        <button
+          type="submit"
+          disabled={pending}
+          className="inline-flex items-center gap-2 rounded-lg bg-emerald-500 px-6 py-3 font-medium text-slate-950 transition hover:bg-emerald-400 disabled:cursor-not-allowed disabled:opacity-60"
+        >
+          {pending ? <Loader2 size={18} className="animate-spin" /> : <Send size={18} />}
+          {pending ? "Sending" : "Send message"}
+        </button>
+      </form>
+
+      <div aria-live="polite" className="pointer-events-none fixed bottom-6 right-6 z-50">
+        <AnimatePresence>
+          {toast && (
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: 12 }}
+              className={`pointer-events-auto flex max-w-sm items-center gap-3 rounded-lg border px-4 py-3 text-sm shadow-xl ${
+                toast.ok ? "border-emerald-500/40 bg-slate-900 text-emerald-300" : "border-red-500/40 bg-slate-900 text-red-300"
+              }`}
+            >
+              {toast.ok ? <CheckCircle2 size={18} /> : <XCircle size={18} />}
+              {toast.message}
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
+    </section>
+  );
+}
