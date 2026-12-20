@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useTransition, type FormEvent } from "react";
+import { useEffect, useRef, useState, useTransition, type FormEvent } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { CheckCircle2, Loader2, Send, XCircle } from "lucide-react";
 import { sendContactEmail } from "@/app/actions";
@@ -15,10 +15,18 @@ export default function Contact() {
   const [pending, startTransition] = useTransition();
   const [toast, setToast] = useState<Toast>(null);
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const timerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (timerRef.current !== null) window.clearTimeout(timerRef.current);
+    };
+  }, []);
 
   function show(t: Toast) {
+    if (timerRef.current !== null) window.clearTimeout(timerRef.current);
     setToast(t);
-    window.setTimeout(() => setToast(null), 5000);
+    timerRef.current = window.setTimeout(() => setToast(null), 5000);
   }
 
   function onSubmit(e: FormEvent<HTMLFormElement>) {
@@ -30,9 +38,9 @@ export default function Contact() {
     const message = String(data.get("message") ?? "").trim();
 
     const next: Record<string, string> = {};
-    if (name.length < 2) next.name = "Enter your name.";
-    if (!EMAIL_RE.test(email)) next.email = "Enter a valid email address.";
-    if (message.length < 10) next.message = "Write at least 10 characters.";
+    if (name.length < 2 || name.length > 100) next.name = "Enter your name (2 to 100 characters).";
+    if (!EMAIL_RE.test(email) || email.length > 200) next.email = "Enter a valid email address.";
+    if (message.length < 10 || message.length > 5000) next.message = "Write a message of 10 to 5000 characters.";
     setErrors(next);
     if (Object.keys(next).length > 0) return;
 
@@ -55,11 +63,11 @@ export default function Contact() {
           <div key={id}>
             <label htmlFor={id} className="mb-1.5 block text-sm capitalize text-slate-300">{id}</label>
             {id === "message" ? (
-              <textarea id={id} name={id} rows={5} className={field} placeholder="How can I help?" aria-invalid={!!errors[id]} />
+              <textarea id={id} name={id} rows={5} maxLength={5000} className={field} placeholder="How can I help?" aria-invalid={!!errors[id]} aria-describedby={errors[id] ? `${id}-error` : undefined} />
             ) : (
-              <input id={id} name={id} type={id === "email" ? "email" : "text"} className={field} placeholder={id === "email" ? "you@example.com" : "Your name"} aria-invalid={!!errors[id]} />
+              <input id={id} name={id} type={id === "email" ? "email" : "text"} maxLength={id === "email" ? 200 : 100} className={field} placeholder={id === "email" ? "you@example.com" : "Your name"} aria-invalid={!!errors[id]} aria-describedby={errors[id] ? `${id}-error` : undefined} />
             )}
-            {errors[id] && <p className="mt-1 text-sm text-red-400">{errors[id]}</p>}
+            {errors[id] && <p id={`${id}-error`} className="mt-1 text-sm text-red-400">{errors[id]}</p>}
           </div>
         ))}
         <button

@@ -25,10 +25,10 @@ export async function sendContactEmail(input: ContactInput): Promise<ContactResu
   try {
     const resend = new Resend(apiKey);
     const { error } = await resend.emails.send({
-      from: process.env.CONTACT_FROM_EMAIL ?? "Portfolio <onboarding@resend.dev>",
+      from: process.env.CONTACT_FROM_EMAIL?.trim() || "Portfolio <onboarding@resend.dev>",
       to: [to],
       replyTo: email,
-      subject: `Portfolio message from ${name}`,
+      subject: `Portfolio message from ${name.replace(/[\r\n]+/g, " ")}`,
       html: `<p><strong>${escapeHtml(name)}</strong> (${escapeHtml(email)})</p><p>${escapeHtml(message).replace(/\n/g, "<br/>")}</p>`,
     });
     if (error) return { ok: false, message: "The message could not be sent. Try again in a moment." };

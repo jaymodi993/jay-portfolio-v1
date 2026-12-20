@@ -46,7 +46,7 @@ export default function Certifications() {
       {selected && (
         <div role="dialog" aria-modal="true" aria-label={selected.title} className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/90 p-4" onClick={() => setOpen(null)}>
           <button type="button" aria-label="Close" className="absolute right-4 top-4 rounded-md bg-slate-900 p-2 text-slate-300 hover:text-emerald-400" onClick={() => setOpen(null)}><X size={22} /></button>
-          <Image src={selected.image} alt={`Certificate: ${selected.title}`} width={selected.width} height={selected.height} className="max-h-[88vh] w-auto max-w-full rounded-lg object-contain" />
+          <Image src={selected.image} alt={`Certificate: ${selected.title}`} width={selected.width} height={selected.height} onClick={(e) => e.stopPropagation()} className="max-h-[88vh] w-auto max-w-full rounded-lg object-contain" />
         </div>
       )}
     </section>
