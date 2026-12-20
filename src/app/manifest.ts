@@ -1,11 +1,14 @@
 import type { MetadataRoute } from "next";
-import { portfolio } from "@/data/portfolio";
+import { getSiteData } from "@/lib/store";
 
-export default function manifest(): MetadataRoute.Manifest {
+export const dynamic = "force-dynamic";
+
+export default async function manifest(): Promise<MetadataRoute.Manifest> {
+  const { profile } = await getSiteData();
   return {
-    name: `${portfolio.name} | ${portfolio.role}`,
-    short_name: portfolio.name,
-    description: portfolio.tagline,
+    name: `${profile.name} | ${profile.role}`,
+    short_name: profile.name,
+    description: profile.tagline,
     start_url: "/",
     display: "standalone",
     background_color: "#020617",

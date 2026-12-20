@@ -1,6 +1,9 @@
 import type { MetadataRoute } from "next";
-import { portfolio } from "@/data/portfolio";
+import { getSiteData } from "@/lib/store";
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  return [{ url: portfolio.siteUrl, lastModified: new Date(), changeFrequency: "monthly", priority: 1 }];
+export const dynamic = "force-dynamic";
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const { profile } = await getSiteData();
+  return [{ url: profile.siteUrl, lastModified: new Date(), changeFrequency: "monthly", priority: 1 }];
 }

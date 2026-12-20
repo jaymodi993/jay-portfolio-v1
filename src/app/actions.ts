@@ -1,6 +1,7 @@
 "use server";
 
 import { Resend } from "resend";
+import { saveContactMessage } from "@/lib/store";
 
 export type ContactInput = { name: string; email: string; message: string };
 export type ContactResult = { ok: boolean; message: string };
@@ -18,9 +19,21 @@ export async function sendContactEmail(input: ContactInput): Promise<ContactResu
   if (!EMAIL_RE.test(email) || email.length > 200) return { ok: false, message: "Enter a valid email address." };
   if (message.length < 10 || message.length > 5000) return { ok: false, message: "Write a message of 10 to 5000 characters." };
 
+  let stored = false;
+  try {
+    await saveContactMessage({ name, email, message });
+    stored = true;
+  } catch {
+    // Still attempt email delivery even if inbox storage fails
+  }
+
   const apiKey = process.env.RESEND_API_KEY;
   const to = process.env.CONTACT_TO_EMAIL;
-  if (!apiKey || !to) return { ok: false, message: "Email is not configured on the server yet." };
+  if (!apiKey || !to) {
+    return stored
+      ? { ok: true, message: "Message saved to inbox. I will reply soon." }
+      : { ok: false, message: "Email is not configured on the server yet." };
+  }
 
   try {
     const resend = new Resend(apiKey);
@@ -31,9 +44,15 @@ export async function sendContactEmail(input: ContactInput): Promise<ContactResu
       subject: `Portfolio message from ${name.replace(/[\r\n]+/g, " ")}`,
       html: `<p><strong>${escapeHtml(name)}</strong> (${escapeHtml(email)})</p><p>${escapeHtml(message).replace(/\n/g, "<br/>")}</p>`,
     });
-    if (error) return { ok: false, message: "The message could not be sent. Try again in a moment." };
+    if (error) {
+      return stored
+        ? { ok: true, message: "Message saved to my inbox. I will reply soon." }
+        : { ok: false, message: "The message could not be sent. Try again in a moment." };
+    }
     return { ok: true, message: "Message sent. I will reply soon." };
   } catch {
-    return { ok: false, message: "The message could not be sent. Try again in a moment." };
+    return stored
+      ? { ok: true, message: "Message saved to my inbox. I will reply soon." }
+      : { ok: false, message: "The message could not be sent. Try again in a moment." };
   }
 }

@@ -1,6 +1,13 @@
 import type { MetadataRoute } from "next";
-import { portfolio } from "@/data/portfolio";
+import { getSiteData } from "@/lib/store";
 
-export default function robots(): MetadataRoute.Robots {
-  return { rules: [{ userAgent: "*", allow: "/" }], sitemap: `${portfolio.siteUrl}/sitemap.xml`, host: portfolio.siteUrl };
+export const dynamic = "force-dynamic";
+
+export default async function robots(): Promise<MetadataRoute.Robots> {
+  const { profile } = await getSiteData();
+  return {
+    rules: [{ userAgent: "*", allow: "/", disallow: ["/admin", "/api/admin"] }],
+    sitemap: `${profile.siteUrl}/sitemap.xml`,
+    host: profile.siteUrl,
+  };
 }

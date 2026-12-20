@@ -1,31 +1,52 @@
-import { portfolio } from "@/data/portfolio";
+import type { SiteData } from "@/lib/types";
 
-export default function JsonLd() {
-  const url = portfolio.siteUrl;
-  const data = {
+export default function JsonLd({ data }: { data: SiteData }) {
+  const { profile, links, jsonLd } = data;
+  const url = profile.siteUrl;
+  const sameAs = [links.github, links.linkedin, links.twitter, links.website].filter(Boolean);
+  const schema = {
     "@context": "https://schema.org",
     "@graph": [
-      { "@type": "WebSite", "@id": `${url}/#website`, url, name: `${portfolio.name} Portfolio`, inLanguage: "en", publisher: { "@id": `${url}/#person` } },
+      {
+        "@type": "WebSite",
+        "@id": `${url}/#website`,
+        url,
+        name: `${profile.name} Portfolio`,
+        inLanguage: "en",
+        publisher: { "@id": `${url}/#person` },
+      },
       {
         "@type": "Person",
         "@id": `${url}/#person`,
-        name: portfolio.name,
-        jobTitle: portfolio.role,
-        description: portfolio.tagline,
+        name: profile.name,
+        jobTitle: profile.role,
+        description: profile.tagline,
         url,
-        image: `${url}${portfolio.photo}`,
-        email: `mailto:${portfolio.links.email}`,
-        sameAs: [portfolio.links.github, portfolio.links.linkedin],
-        address: { "@type": "PostalAddress", addressRegion: "Gujarat", addressCountry: "IN" },
-        worksFor: { "@type": "Organization", name: "Sapphire Software Solutions" },
-        alumniOf: [
-          { "@type": "CollegeOrUniversity", name: "Smt. S. R. Patel Engineering College, Unjha" },
-          { "@type": "EducationalOrganization", name: "Tolani F. G. Polytechnic" },
-        ],
-        knowsAbout: ["Manual testing", "Software testing", "Bug reporting", "Regression testing", "Technical support", "SQL", "React", "ASP.NET Core"],
+        image: /^https?:\/\//i.test(profile.photo) ? profile.photo : `${url}${profile.photo}`,
+        email: `mailto:${links.email}`,
+        sameAs,
+        address: {
+          "@type": "PostalAddress",
+          addressRegion: jsonLd.addressRegion,
+          addressCountry: jsonLd.addressCountry,
+        },
+        worksFor: { "@type": "Organization", name: jsonLd.worksFor },
+        alumniOf: jsonLd.alumniOf.map((name) => ({ "@type": "EducationalOrganization", name })),
+        knowsAbout: jsonLd.knowsAbout,
       },
-      { "@type": "ProfilePage", "@id": `${url}/#profile`, url, mainEntity: { "@id": `${url}/#person` }, isPartOf: { "@id": `${url}/#website` } },
+      {
+        "@type": "ProfilePage",
+        "@id": `${url}/#profile`,
+        url,
+        mainEntity: { "@id": `${url}/#person` },
+        isPartOf: { "@id": `${url}/#website` },
+      },
     ],
   };
-  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\\u003c") }} />;
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }}
+    />
+  );
 }

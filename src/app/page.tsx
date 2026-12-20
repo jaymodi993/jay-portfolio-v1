@@ -11,25 +11,33 @@ import BugReport from "@/components/BugReport";
 import Certifications from "@/components/Certifications";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
+import { getSiteData } from "@/lib/store";
 
-export default function Home() {
+export const dynamic = "force-dynamic";
+
+export default async function Home() {
+  const data = await getSiteData();
+  const { sections } = data;
+
   return (
     <>
       <Effects />
-      <Navbar />
+      <Navbar data={data} />
       <main id="main">
-        <Hero />
-        <Marquee />
-        <About />
-        <Services />
-        <Projects />
-        <Skills />
-        <Experience />
-        <BugReport />
-        <Certifications />
-        <Contact />
+        <Hero data={data} />
+        {sections.showMarquee && <Marquee skills={data.skills} />}
+        <About data={data} />
+        {sections.showServices && <Services services={data.services} title={sections.servicesTitle} intro={sections.servicesIntro} />}
+        <Projects projects={data.projects} title={sections.projectsTitle} intro={sections.projectsIntro} />
+        <Skills skills={data.skills} title={sections.skillsTitle} intro={sections.skillsIntro} />
+        <Experience experience={data.experience} title={sections.experienceTitle} intro={sections.experienceIntro} />
+        {sections.showQaLab && <BugReport defaults={data.qaLab} title={sections.qaLabTitle} intro={sections.qaLabIntro} />}
+        {sections.showCertificates && (
+          <Certifications certificates={data.certificates} title={sections.certificatesTitle} intro={sections.certificatesIntro} />
+        )}
+        <Contact links={data.links} title={sections.contactTitle} intro={sections.contactIntro} />
       </main>
-      <Footer />
+      <Footer profile={data.profile} links={data.links} footerNote={sections.footerNote} />
     </>
   );
 }

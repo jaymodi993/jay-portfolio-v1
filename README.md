@@ -1,6 +1,6 @@
-# Jay Modi — Portfolio
+# Jay Modi — Portfolio & Admin Studio
 
-Personal portfolio website for **Jay Modi**, a QA Tester & Software Support Engineer based in Gujarat, India. Built with **Next.js 14 (App Router)**, **TypeScript**, **Tailwind CSS**, **Framer Motion**, and **Resend**.
+Interactive personal portfolio website with a **Vercel-style Projects dashboard**, **Supabase-backed CMS backend**, and a password-protected **`/admin` Studio** where every text field, section toggle, SEO setting, resume PDF, and image can be edited live. Built with **Next.js 14 (App Router)**, **TypeScript**, **Tailwind CSS**, **Framer Motion**, **Resend**, and **Supabase REST/Storage APIs** (zero extra database SDK dependencies).
 
 Live Site: [jaymodi-portfolio.netlify.app](https://jaymodi-portfolio.netlify.app) · Repository: [github.com/jaymodi993/jay-portfolio-v1](https://github.com/jaymodi993/jay-portfolio-v1)
 
@@ -8,322 +8,129 @@ Live Site: [jaymodi-portfolio.netlify.app](https://jaymodi-portfolio.netlify.app
 ![React](https://img.shields.io/badge/React-18.3-61DAFB?logo=react&logoColor=020617)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.6-3178C6?logo=typescript&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.4-06B6D4?logo=tailwindcss&logoColor=white)
-![Resend](https://img.shields.io/badge/Email-Resend-000000)
+![Supabase](https://img.shields.io/badge/Backend-Supabase-3ECF8E?logo=supabase&logoColor=020617)
 
 ---
 
-## Table of Contents
+## Highlights
 
-- [Features](#features)
-- [Tech Stack](#tech-stack)
-- [Project Structure](#project-structure)
-- [Generated Routes & SEO](#generated-routes--seo)
-- [Getting Started](#getting-started)
-- [Environment Variables](#environment-variables)
-- [Available Scripts](#available-scripts)
-- [Customizing Content](#customizing-content)
-- [Security & Accessibility](#security--accessibility)
-- [Deployment](#deployment)
-- [Troubleshooting](#troubleshooting)
-- [Known Notes & Roadmap](#known-notes--roadmap)
-- [Contact](#contact)
+### Public Portfolio (`/`)
+- **Interactive Hero & Terminal Card** — Rotating typing phrases (reduced-motion aware), 3D tilt card, one-click copy-email pill, and clickable CLI command tabs (`$ whoami`, `$ stack`, `$ certs`, `$ contact`).
+- **Command Palette (`Ctrl+K` / `Cmd+K`)** — Quick launcher to jump to sections, open live projects, copy email, download Resume PDF, or open `/admin`.
+- **Vercel-Style Projects Section** — Search bar, deployment status filter (`Production`, `Preview`, `Building`, `Archived`), category pills, **Grid / List toggle**, live status dots, domain chips with copy button, Git branch + commit message + updated label, preview frame/screenshots, featured star badges, and detail modal.
+- **Enhanced QA Lab (Bug Report Builder)** — One-click scenario presets (`Checkout 500`, `UI Overlap`, `API Auth`), **Markdown / Plain Text** format toggle, live character & step counters, clipboard copy with error feedback, and `.md` / `.txt` download.
+- **Dynamic Sections** — Skills Marquee, About with quick facts & animated counters, Services, Skills Matrix (`Core` / `Working` / `Basics`), Experience Accordion, Certificates & Awards Lightbox, and Contact Form (sends via Resend **and** saves every submission to the Admin Inbox).
 
----
-
-## Features
-
-- **Responsive One-Page Layout** — Dark slate/emerald theme (`#020617` / `#34d399`) built with Tailwind CSS and custom Google Fonts (`Inter` and `JetBrains Mono`).
-- **Sticky Navigation** — Scroll-aware active link highlighting (`IntersectionObserver`) and collapsible mobile menu.
-- **Scroll & Pointer Effects** — Top scroll-progress bar (`framer-motion`) and subtle desktop pointer glow (`pointer: fine` devices only).
-- **Hero Section** — Animated role typing effect (respects `prefers-reduced-motion`), resume download link, social links, and an interactive 3D-tilt terminal profile card.
-- **Skills Marquee** — Continuous CSS ticker displaying all skills (pauses on hover, disabled under `prefers-reduced-motion`).
-- **About Section** — Bio paragraphs, quick-fact cards, and animated count-up stats triggered when scrolled into view.
-- **Services Section** — Overview of QA & Software Testing, Software & Technical Support, and Web Development offerings.
-- **Projects Showcase** — Category filter tabs (`All`, `ERP`, `Frontend`, `Portfolio`) with animated layout transitions and a detail modal (`Esc` or backdrop click to close).
-- **Skills Matrix** — Category filter tabs with honest proficiency levels (`Core`, `Working`, `Basics`).
-- **Experience Timeline** — Expandable accordion cards detailing roles at Sapphire Software Solutions, QSpiders, and Augmetic Infinite LLP.
-- **Interactive QA Lab (Bug Report Builder)** — Live-updating structured bug report generator (title, severity, priority, environment, steps, expected/actual results) with one-click clipboard copy.
-- **Certificates & Awards Gallery** — Category filters (`All`, `Hackathon`, `Award`, `Training`) and full-size image lightbox (`Esc` or backdrop click to close; clicking the image itself keeps the modal open).
-- **Working Contact Form** — Client- and server-side validation, **Next.js Server Action** backed by **Resend**, accessible error messaging (`aria-invalid` / `aria-describedby`), and auto-dismissing toast notifications with timer cleanup.
-- **SEO & PWA Ready** — Canonical URL, Open Graph & Twitter card metadata, dynamically generated PNG icon and social share image, JSON-LD structured data (`WebSite`, `Person`, `ProfilePage`), `robots.txt`, `sitemap.xml`, and `manifest.webmanifest`.
+### Full Admin Studio (`/admin`)
+- **Password-Protected Auth** — Signed HMAC-SHA256 HTTP-only session cookie (`ADMIN_PASSWORD` + optional `ADMIN_SESSION_SECRET`), timing-safe password check, and per-IP login rate limiting.
+- **Supabase Postgres + Storage Backend** — Persists all edits and uploaded images/PDFs live on Netlify/Vercel, with an automatic **local fallback** (`data/portfolio-content.json` + `public/uploads/`) for zero-setup testing before Supabase keys are added.
+- **Edit Every Single Detail**:
+  - **Overview** — Content counts, integration health checks, Export/Import JSON backup, Reset to Defaults.
+  - **Projects (Vercel Manager)** — Search, status filter, Grid/List toggle, slide-over editor, screenshot upload, branch/commit/domain/status/featured/tech/highlights, duplicate, reorder, delete.
+  - **Profile & Hero** — Name, role, tagline, bio paragraphs, typing phrases, terminal outputs, **upload profile photo**, **upload Resume PDF**, social links.
+  - **Experience / Skills / Services & Facts / Certificates** — Full CRUD + reordering + auto-detected certificate image dimensions.
+  - **QA Lab & Layout** — Edit headings, intros, CTAs, footer note, default bug report template, and toggle section visibility live.
+  - **SEO & Schema** — Meta tags, keywords, canonical URL, Open Graph card text, and JSON-LD structured data.
+  - **Media Library** — Drag-and-drop multi-file uploader, copy URL, delete assets.
+  - **Inbox** — Read every contact form submission, filter (`unread` / `read` / `replied`), reply via `mailto:`, or delete.
+- **Live Updates** — Uses `force-dynamic` + `revalidatePath` so changes saved in `/admin` appear immediately on `/`, metadata, `/opengraph-image`, `/icon`, `/manifest.webmanifest`, `/robots.txt`, and `/sitemap.xml`.
 
 ---
 
-## Tech Stack
+## Setup Guide
 
-| Category | Technology | Version (in `package.json`) |
-| --- | --- | --- |
-| Framework | Next.js (App Router) | `14.2.18` |
-| UI Library | React / React DOM | `^18.3.1` |
-| Language | TypeScript | `^5.6.3` |
-| Styling | Tailwind CSS / PostCSS / Autoprefixer | `^3.4.15` / `^8.4.49` / `^10.4.20` |
-| Animations | Framer Motion | `^11.11.17` |
-| Icons | Lucide React | `0.468.0` |
-| Email | Resend (via Server Action) | `^4.0.1` |
-| Linting | ESLint (`eslint-config-next`) | `^8.57.1` / `14.2.18` |
-
----
-
-## Project Structure
-
-```text
-jay-portfolio/
-├── public/
-│   ├── jay.jpg                               # Profile portrait
-│   ├── certs/                                # Certificate & award images
-│   │   ├── ai-tools-workshop.jpg
-│   │   ├── smart-india-hackathon-2024.jpg
-│   │   ├── social-star-2025-26.jpg
-│   │   ├── social-star-2026-27.jpg
-│   │   └── vibrant-hackathon-2023.jpg
-│   └── resume.pdf                            # (Add your CV here — not committed yet)
-├── src/
-│   ├── app/
-│   │   ├── actions.ts                        # Server Action: sendContactEmail (Resend)
-│   │   ├── globals.css                       # Tailwind directives, focus & marquee styles
-│   │   ├── icon.tsx                          # Dynamic 32x32 PNG favicon (Edge runtime)
-│   │   ├── layout.tsx                        # Root layout, fonts, metadata & JsonLd
-│   │   ├── manifest.ts                       # Web app manifest (/manifest.webmanifest)
-│   │   ├── opengraph-image.tsx               # Dynamic 1200x630 OG image (Edge runtime)
-│   │   ├── page.tsx                          # Main portfolio page composing sections
-│   │   ├── robots.ts                         # Dynamic robots.txt
-│   │   └── sitemap.ts                        # Dynamic sitemap.xml
-│   ├── components/
-│   │   ├── About.tsx                         # Bio, quick facts & animated stat counters
-│   │   ├── BugReport.tsx                     # Interactive QA bug report builder
-│   │   ├── Certifications.tsx                # Filterable certificates grid & lightbox
-│   │   ├── Contact.tsx                       # Contact form, validation & toast UI
-│   │   ├── Effects.tsx                       # Scroll progress bar & pointer glow
-│   │   ├── Experience.tsx                    # Accordion experience timeline
-│   │   ├── Footer.tsx                        # Footer links & back-to-top anchor
-│   │   ├── Hero.tsx                          # Hero, typing text & tilt terminal card
-│   │   ├── JsonLd.tsx                        # Schema.org JSON-LD graph
-│   │   ├── Marquee.tsx                       # Infinite scrolling skill ticker
-│   │   ├── Navbar.tsx                        # Sticky header, active section & mobile nav
-│   │   ├── Projects.tsx                      # Filterable project cards & detail modal
-│   │   ├── SectionHeading.tsx                # Reusable section heading component
-│   │   ├── Services.tsx                      # Three-column services section
-│   │   └── Skills.tsx                        # Filterable skills with level legend
-│   └── data/
-│       └── portfolio.ts                      # Single source of truth for site content
-├── .env.example                              # Template for environment variables
-├── .eslintrc.json                            # Next.js Core Web Vitals ESLint config
-├── .gitignore
-├── next.config.mjs                           # Security headers & image format config
-├── package.json
-├── postcss.config.mjs
-├── tailwind.config.ts
-└── tsconfig.json
-```
-
----
-
-## Generated Routes & SEO
-
-| Route | Content-Type | Runtime | Description |
-| --- | --- | --- | --- |
-| `/` | `text/html; charset=utf-8` | Node.js | Main one-page portfolio |
-| `/icon` | `image/png` (`32×32`) | Edge | Generated app favicon |
-| `/opengraph-image` | `image/png` (`1200×630`) | Edge | Social sharing card for Open Graph & Twitter |
-| `/manifest.webmanifest` | `application/manifest+json` | Node.js | PWA manifest referencing `/icon` |
-| `/robots.txt` | `text/plain` | Node.js | Allows all crawlers; links to `sitemap.xml` |
-| `/sitemap.xml` | `application/xml` | Node.js | Single-URL sitemap using `portfolio.siteUrl` |
-
----
-
-## Getting Started
-
-### Prerequisites
-
-- **Node.js** `18.18+` (Node `20 LTS` recommended)
-- **npm** (bundled with Node.js)
-- A [Resend](https://resend.com) account & API key (only needed to actually deliver contact form emails)
-
-### 1. Clone the repository
-
-```bash
-git clone https://github.com/jaymodi993/jay-portfolio-v1.git
-cd jay-portfolio-v1
-```
-
-### 2. Install dependencies
+### 1. Install dependencies
 
 ```bash
 npm install
 ```
 
-### 3. Configure environment variables
+### 2. Configure environment variables
 
-Copy `.env.example` to `.env.local` and fill in your values:
+Copy `.env.example` to `.env.local`:
 
-**macOS / Linux / Git Bash:**
-```bash
-cp .env.example .env.local
-```
-
-**Windows PowerShell:**
 ```powershell
 Copy-Item .env.example .env.local
 ```
 
-> **Important:** Make sure `NEXT_PUBLIC_SITE_URL` includes `https://` (for example, `https://jaymodi-portfolio.netlify.app`). Never commit `.env.local` — it is ignored by `.gitignore`.
+| Variable | Required | Purpose |
+| --- | --- | --- |
+| `ADMIN_PASSWORD` | **For `/admin`** | Strong password used to sign in to Admin Studio |
+| `ADMIN_SESSION_SECRET` | Optional | Separate HMAC secret for signing session cookies |
+| `SUPABASE_URL` | **For live persistence** | Your Supabase project URL (`https://<ref>.supabase.co`) |
+| `SUPABASE_SERVICE_ROLE_KEY` | **For live persistence** | Server-side key for writes & Storage uploads (keep secret!) |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Optional | Read-only anon key used by Edge OG/icon generators |
+| `RESEND_API_KEY` | Optional | Resend API key for contact email notifications |
+| `CONTACT_TO_EMAIL` | Optional | Destination email for contact form notifications |
+| `CONTACT_FROM_EMAIL` | Optional | Verified sender (default: `Portfolio <onboarding@resend.dev>`) |
+| `NEXT_PUBLIC_SITE_URL` | Optional | Canonical URL (default: `https://jaymodi-portfolio.netlify.app`) |
+| `GOOGLE_SITE_VERIFICATION` | Optional | Google Search Console verification meta tag |
 
-### 4. Add your resume (optional, recommended)
+### 3. Set up Supabase (one-time)
 
-Place your CV file at `public/resume.pdf`. The **Download Resume** button in the hero section links directly to `/resume.pdf`.
+1. Create a free project at [supabase.com](https://supabase.com).
+2. Open **SQL Editor → New Query**, paste [`supabase/schema.sql`](supabase/schema.sql), and click **Run**.
+   - Creates `public.portfolio_content` (with public read RLS for `id = 'main'`).
+   - Creates `public.contact_messages` (locked to server-side service role).
+   - Creates public Storage bucket `portfolio-media` (JPG, PNG, WEBP, GIF, PDF up to 10MB).
+3. Copy **Project URL**, **service_role key**, and **anon key** into `.env.local` (and your Netlify/Vercel env vars).
 
-### 5. Run the development server
+### 4. Run locally
 
 ```bash
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser.
+- Portfolio: [http://localhost:3000](http://localhost:3000)
+- Admin Studio: [http://localhost:3000/admin](http://localhost:3000/admin)
+
+> **Without Supabase keys:** Everything still works locally via `data/portfolio-content.json`, `data/messages.json`, and `public/uploads/`. On serverless hosts (Netlify/Vercel), configure Supabase so edits persist permanently.
 
 ---
 
-## Environment Variables
+## API Routes
 
-| Variable | Required | Default / Example | Purpose |
-| --- | --- | --- | --- |
-| `RESEND_API_KEY` | For contact form | `re_xxxxxxxxx` | API key from [Resend](https://resend.com) |
-| `CONTACT_TO_EMAIL` | For contact form | `jaymodi993@gmail.com` | Inbox where form submissions are delivered |
-| `CONTACT_FROM_EMAIL` | Optional | `Portfolio <onboarding@resend.dev>` | Verified sender address in Resend (`onboarding@resend.dev` works for testing) |
-| `NEXT_PUBLIC_SITE_URL` | Optional | `https://jaymodi-portfolio.netlify.app` | Base URL for canonical link, OG metadata, JSON-LD, `robots.txt`, and `sitemap.xml` |
-| `GOOGLE_SITE_VERIFICATION` | Optional | _(unset)_ | Verification token for Google Search Console meta tag |
+All `/api/admin/*` endpoints (except `login`/`logout`) require a valid signed admin session cookie:
 
-**URL normalization:** `src/data/portfolio.ts` automatically trims whitespace, strips trailing slashes, prepends `https://` if the protocol is omitted, and falls back to the default URL if `NEXT_PUBLIC_SITE_URL` is blank or unset.
-
----
-
-## Available Scripts
-
-| Command | Description |
-| --- | --- |
-| `npm run dev` | Start the Next.js development server on `http://localhost:3000` |
-| `npm run build` | Build the production bundle (requires internet access to fetch Google Fonts) |
-| `npm run start` | Serve the production build locally |
-| `npm run lint` | Run ESLint with `next/core-web-vitals` |
-| `npx tsc --noEmit` | Run TypeScript type checking without emitting files |
+| Endpoint | Methods | Purpose |
+| --- | --- | --- |
+| `/api/admin/login` | `POST` | Verify `ADMIN_PASSWORD` and issue HTTP-only cookie |
+| `/api/admin/logout` | `POST` | Clear admin session cookie |
+| `/api/admin/content` | `GET`, `PUT` | Read or save full `SiteData` JSON and revalidate pages |
+| `/api/admin/reset` | `POST` | Reset site content back to defaults |
+| `/api/admin/upload` | `POST` | Upload image or PDF to Supabase Storage / `public/uploads/` |
+| `/api/admin/media` | `GET`, `DELETE` | List or delete uploaded media assets |
+| `/api/admin/messages` | `GET`, `PATCH`, `DELETE` | Read, update status, or delete contact inbox messages |
 
 ---
 
-## Customizing Content
+## Scripts
 
-Most site content lives in a single file: **`src/data/portfolio.ts`**.
-
-| What to change | Where to edit |
-| --- | --- |
-| Name, role, tagline, about text, location, social links | `portfolio` in `src/data/portfolio.ts` |
-| Projects & project modal details | `portfolio.projects` and `extras.projectMeta` in `src/data/portfolio.ts` |
-| Skills & proficiency ratings (`Core`, `Working`, `Basics`) | `portfolio.skills` and `extras.skillLevels` in `src/data/portfolio.ts` |
-| Experience timeline | `portfolio.experience` in `src/data/portfolio.ts` |
-| Certificates & awards | `portfolio.certificates` in `src/data/portfolio.ts` + images in `public/certs/` |
-| Services & quick facts | `extras.services` and `extras.facts` in `src/data/portfolio.ts` |
-| Profile photo | Replace `public/jay.jpg` (or update `portfolio.photo`) |
-| Resume PDF | Add `public/resume.pdf` |
-| Meta description, keywords & Open Graph locale | `src/app/layout.tsx` |
-| Structured data (`worksFor`, `alumniOf`, `knowsAbout`) | `src/components/JsonLd.tsx` |
-| Accent colors, fonts & marquee animation | `tailwind.config.ts`, `src/app/globals.css`, and `src/app/layout.tsx` |
-
----
-
-## Security & Accessibility
-
-### Security
-
-Configured in `next.config.mjs` (applied to all routes `/:path*`) and `src/app/actions.ts`:
-
-- `poweredByHeader: false` (removes `X-Powered-By` response header)
-- `X-Content-Type-Options: nosniff`
-- `X-Frame-Options: SAMEORIGIN`
-- `Referrer-Policy: strict-origin-when-cross-origin`
-- `Permissions-Policy: camera=(), microphone=(), geolocation=()`
-- Server Action (`sendContactEmail`):
-  - Trims and validates name (`2–100` chars), email regex (`≤200` chars), and message (`10–5000` chars)
-  - Escapes HTML entities in email body to prevent injection
-  - Strips `\r\n` characters from the sender name used in the email subject
-  - Safely escapes `<` as `\u003c` in `JsonLd.tsx` serialization
-  - Keeps secrets server-side only (never exposes `RESEND_API_KEY` to client bundles)
-
-### Accessibility
-
-- Skip-to-content link (`#main`) for keyboard navigation
-- Visible focus outlines (`:focus-visible` emerald ring)
-- Semantic landmarks (`<header>`, `<nav>`, `<main>`, `<section>`, `<footer>`) and ARIA labels
-- Keyboard `Escape` support for Project and Certificate modals
-- `aria-invalid` and `aria-describedby` linking form inputs to inline validation errors
-- `aria-live="polite"` toast notifications
-- `prefers-reduced-motion` support for smooth scrolling, marquee animation, and hero typing effect
-
----
-
-## Deployment
-
-### Vercel
-
-1. Push your repository to GitHub.
-2. Import the repository at [vercel.com/new](https://vercel.com/new).
-3. Add environment variables in **Project Settings → Environment Variables**:
-   - `RESEND_API_KEY`
-   - `CONTACT_TO_EMAIL`
-   - `CONTACT_FROM_EMAIL`
-   - `NEXT_PUBLIC_SITE_URL` (e.g., `https://your-domain.vercel.app`)
-   - `GOOGLE_SITE_VERIFICATION` *(optional)*
-4. Deploy.
-
-### Netlify
-
-1. Push your repository to GitHub.
-2. Import the site in Netlify and use the Next.js runtime plugin (auto-detected).
-3. Add the same environment variables in **Site Configuration → Environment Variables**, setting `NEXT_PUBLIC_SITE_URL` to your Netlify URL (e.g., `https://jaymodi-portfolio.netlify.app`).
-4. Trigger a deploy.
-
-### Post-Deploy SEO Checklist
-
-- [ ] Verify `/opengraph-image` renders your social card cleanly.
-- [ ] Verify `/icon`, `/manifest.webmanifest`, `/robots.txt`, and `/sitemap.xml` all return `200`.
-- [ ] Add your domain to [Google Search Console](https://search.google.com/search-console) and submit `/sitemap.xml`.
-- [ ] Test structured data with [Google's Rich Results Test](https://search.google.com/test/rich-results).
-- [ ] Confirm `public/resume.pdf` downloads properly (no `404`).
-- [ ] Send a test message through the contact form and confirm delivery.
-
----
-
-## Troubleshooting
-
-### `TypeError [ERR_INVALID_URL]` on `/icon` or `/opengraph-image` (Windows)
-
-In Next.js `14.2.18` on Windows, `@vercel/og`'s Node.js runtime throws `ERR_INVALID_URL` when loading its bundled font/wasm assets. Both `src/app/icon.tsx` and `src/app/opengraph-image.tsx` are already configured with:
-
-```ts
-export const runtime = "edge";
+```bash
+npm run dev          # Start dev server
+npm run build        # Production build
+npm run start        # Start production server
+npm run lint         # ESLint check
+npx tsc --noEmit     # TypeScript check
 ```
 
-which resolves the crash. Upgrading Next.js to a patched release also fixes this at the framework level.
+---
 
-### `TypeError: Invalid URL` in `src/app/layout.tsx`
+## Security Notes
 
-Happens if `NEXT_PUBLIC_SITE_URL` is missing its protocol (e.g., `jaymodi-portfolio.netlify.app` instead of `https://jaymodi-portfolio.netlify.app`). Both `.env.local` and `src/data/portfolio.ts` now handle this cleanly — restart `npm run dev` after editing `.env.local`.
-
-### `GET /resume.pdf 404`
-
-`public/resume.pdf` is not yet included in the repository. Add your resume PDF at `public/resume.pdf` to enable downloads.
-
-### Contact form says *"The message could not be sent"*
-
-- Verify `RESEND_API_KEY` and `CONTACT_TO_EMAIL` are set in `.env.local` (or your host's environment variables) and restart the server.
-- Note that `onboarding@resend.dev` can only send test emails to the email address registered on your Resend account. For delivery to any address, verify a custom domain in Resend and update `CONTACT_FROM_EMAIL`.
+- Security headers configured in `next.config.mjs` (`nosniff`, `SAMEORIGIN`, `strict-origin-when-cross-origin`, `Permissions-Policy`, `poweredByHeader: false`).
+- `SUPABASE_SERVICE_ROLE_KEY` and `RESEND_API_KEY` are strictly server-side and never sent to the browser.
+- Admin login uses timing-safe SHA-256 comparison (`crypto.timingSafeEqual`), HMAC-SHA256 cookies, and per-IP rate limiting.
+- `robots.txt` disallows crawling `/admin` and `/api/admin`.
+- Contact form validates length/format on both client & server, escapes HTML in email bodies, and strips `\r\n` from email subjects.
 
 ---
 
-## Known Notes & Roadmap
+## Notes
 
-- [ ] Add `public/resume.pdf` so the **Download Resume** button serves a real CV instead of `404`.
-- [ ] Upgrade `next` (`14.2.18`) to a patched version to resolve the security advisory reported by `npm install`.
-- [ ] Improve `BugReport.tsx` clipboard error feedback and timer cleanup on unmount.
-- [ ] Wire `aria-controls` / `role="tabpanel"` for the filter tabs in `Projects.tsx` and `Certifications.tsx`.
-- [ ] Respect `prefers-reduced-motion` for the hero 3D card tilt and pointer glow effect.
+- Upload your real CV through **Admin Studio → Profile & Hero → Resume PDF** (or add `public/resume.pdf`).
+- Both `src/app/icon.tsx` and `src/app/opengraph-image.tsx` run on the Edge runtime to avoid the Windows `@vercel/og` `ERR_INVALID_URL` bug in Next.js `14.2.18`.
+- `npm install` flags `next@14.2.18` with a security advisory — upgrade Next.js when convenient.
 
 ---
 
@@ -332,4 +139,3 @@ Happens if `NEXT_PUBLIC_SITE_URL` is missing its protocol (e.g., `jaymodi-portfo
 - **Email:** [jaymodi993@gmail.com](mailto:jaymodi993@gmail.com)
 - **LinkedIn:** [linkedin.com/in/jaymodi-60965519a](https://www.linkedin.com/in/jaymodi-60965519a)
 - **GitHub:** [github.com/jaymodi993](https://github.com/jaymodi993)
-- **Location:** Gujarat, India
