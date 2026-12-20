@@ -5,7 +5,7 @@ Interactive personal portfolio website with a **Vercel-style Projects dashboard*
 Live Site: [jaymodi993.vercel.app](https://jaymodi993.vercel.app) · Repository: [github.com/jaymodi993/jay-portfolio-v1](https://github.com/jaymodi993/jay-portfolio-v1)
 
 ![Next.js](https://img.shields.io/badge/Next.js-16.5.3-000000?logo=nextdotjs&logoColor=white)
-![React](https://img.shields.io/badge/React-18.3-61DAFB?logo=react&logoColor=020617)
+![React](https://img.shields.io/badge/React-19.2-61DAFB?logo=react&logoColor=020617)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.6-3178C6?logo=typescript&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.4-06B6D4?logo=tailwindcss&logoColor=white)
 ![Supabase](https://img.shields.io/badge/Backend-Supabase-3ECF8E?logo=supabase&logoColor=020617)
