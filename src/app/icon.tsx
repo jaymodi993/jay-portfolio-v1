@@ -1,12 +1,12 @@
 import { ImageResponse } from "next/og";
-import { fetchSiteDataEdge } from "@/lib/supabase-edge";
+import { getSiteData } from "@/lib/store";
 
-export const runtime = "edge";
+export const dynamic = "force-dynamic";
 export const size = { width: 32, height: 32 };
 export const contentType = "image/png";
 
 export default async function Icon() {
-  const data = await fetchSiteDataEdge();
+  const data = await getSiteData();
   const letter = (data.profile.name.trim()[0] || "J").toUpperCase();
   return new ImageResponse(
     (

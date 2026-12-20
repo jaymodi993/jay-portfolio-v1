@@ -1,13 +1,13 @@
 import { ImageResponse } from "next/og";
-import { fetchSiteDataEdge } from "@/lib/supabase-edge";
+import { getSiteData } from "@/lib/store";
 
-export const runtime = "edge";
+export const dynamic = "force-dynamic";
 export const alt = "Portfolio Open Graph Image";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 export default async function OgImage() {
-  const data = await fetchSiteDataEdge();
+  const data = await getSiteData();
   const { seo, profile } = data;
   return new ImageResponse(
     (

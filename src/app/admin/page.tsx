@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 };
 
 export default async function AdminPage() {
-  const authed = isAdminAuthenticated();
+  const authed = await isAdminAuthenticated();
   const env = getEnvStatus();
 
   if (!authed) {
