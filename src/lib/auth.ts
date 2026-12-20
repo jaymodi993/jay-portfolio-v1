@@ -11,6 +11,11 @@ const WINDOW_MS = 10 * 60 * 1000;
 
 export function checkRateLimit(ip: string): { allowed: boolean; retryAfterSec: number } {
   const now = Date.now();
+  if (attempts.size > 200) {
+    attempts.forEach((entry, key) => {
+      if (entry.resetAt < now) attempts.delete(key);
+    });
+  }
   const rec = attempts.get(ip);
   if (!rec || rec.resetAt < now) {
     attempts.set(ip, { count: 1, resetAt: now + WINDOW_MS });

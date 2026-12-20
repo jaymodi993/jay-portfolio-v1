@@ -208,6 +208,8 @@ export default function ProjectsManager({
                     <img
                       src={p.previewImage}
                       alt={p.title}
+                      loading="lazy"
+                      decoding="async"
                       className="mt-4 h-32 w-full rounded-lg border border-slate-800/90 object-cover object-top"
                     />
                   )}

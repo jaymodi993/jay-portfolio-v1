@@ -186,7 +186,7 @@ export function MediaLibrary({
                     </div>
                   ) : (
                     // eslint-disable-next-line @next/next/no-img-element
-                    <img src={asset.url} alt={asset.name} className="h-full w-full object-cover" />
+                    <img src={asset.url} alt={asset.name} loading="lazy" decoding="async" className="h-full w-full object-cover" />
                   )}
                 </div>
                 <div className="p-3">

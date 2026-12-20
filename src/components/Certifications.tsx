@@ -102,6 +102,8 @@ export default function Certifications({
             alt={`Certificate: ${selected.title}`}
             width={selected.width || 1400}
             height={selected.height || 950}
+            priority
+            sizes="(max-width: 1024px) 95vw, 1100px"
             unoptimized={isExternalImage(selected.image)}
             onClick={(e) => e.stopPropagation()}
             className="max-h-[88vh] w-auto max-w-full rounded-lg object-contain"

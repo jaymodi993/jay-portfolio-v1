@@ -46,7 +46,7 @@ export const portfolio = {
   siteUrl,
   links: {
     github: "https://github.com/jaymodi993",
-    linkedin: "https://www.linkedin.com/in/jaymodi-60965519a",
+    linkedin: "https://www.linkedin.com/in/jaymodi993",
     email: "jaymodi993@gmail.com",
   } satisfies SocialLinks,
   projects: [

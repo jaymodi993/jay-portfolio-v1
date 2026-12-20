@@ -1,9 +1,30 @@
 import type { SiteData } from "@/lib/types";
 
+const DEFAULT_SITE_URL = "https://jaymodi-portfolio.netlify.app";
+
 export function normalizeSiteUrl(raw?: string | null): string {
-  const cleaned = raw?.trim().replace(/\/+$/, "");
-  if (!cleaned) return "https://jaymodi-portfolio.netlify.app";
-  return /^https?:\/\//i.test(cleaned) ? cleaned : `https://${cleaned}`;
+  const cleaned = typeof raw === "string" ? raw.trim().replace(/\/+$/, "") : "";
+  if (!cleaned) return DEFAULT_SITE_URL;
+  const candidate = /^https?:\/\//i.test(cleaned) ? cleaned : `https://${cleaned}`;
+  try {
+    const parsed = new URL(candidate);
+    if (parsed.protocol !== "https:" && parsed.protocol !== "http:") return DEFAULT_SITE_URL;
+    return parsed.toString().replace(/\/+$/, "");
+  } catch {
+    return DEFAULT_SITE_URL;
+  }
+}
+
+export function sanitizeHref(raw?: string | null): string {
+  const trimmed = typeof raw === "string" ? raw.trim() : "";
+  if (!trimmed) return "";
+  if (trimmed.startsWith("/") && !trimmed.startsWith("//")) return trimmed;
+  try {
+    const parsed = new URL(trimmed);
+    return parsed.protocol === "https:" || parsed.protocol === "http:" ? trimmed : "";
+  } catch {
+    return "";
+  }
 }
 
 export const defaultSiteData: SiteData = {
@@ -34,7 +55,7 @@ export const defaultSiteData: SiteData = {
   },
   links: {
     github: "https://github.com/jaymodi993",
-    linkedin: "https://www.linkedin.com/in/jaymodi-60965519a",
+    linkedin: "https://www.linkedin.com/in/jaymodi993",
     email: "jaymodi993@gmail.com",
     twitter: "",
     website: "",
@@ -387,17 +408,36 @@ export const defaultSiteData: SiteData = {
 };
 
 export function mergeSiteData(partial?: Partial<SiteData> | null): SiteData {
-  if (!partial || typeof partial !== "object") return structuredClone(defaultSiteData);
+  if (!partial || typeof partial !== "object" || Array.isArray(partial)) {
+    return structuredClone(defaultSiteData);
+  }
   const d = defaultSiteData;
+  const safePhoto = sanitizeHref(partial.profile?.photo ?? d.profile.photo) || d.profile.photo;
+  const safeResume =
+    partial.profile?.resumeUrl === ""
+      ? ""
+      : sanitizeHref(partial.profile?.resumeUrl ?? d.profile.resumeUrl);
   return {
     profile: {
       ...d.profile,
       ...(partial.profile ?? {}),
       siteUrl: normalizeSiteUrl(partial.profile?.siteUrl ?? d.profile.siteUrl),
+      photo: safePhoto,
+      resumeUrl: safeResume,
       about: Array.isArray(partial.profile?.about) ? partial.profile.about : d.profile.about,
-      roles: Array.isArray(partial.profile?.roles) && partial.profile.roles.length > 0 ? partial.profile.roles : d.profile.roles,
+      roles:
+        Array.isArray(partial.profile?.roles) && partial.profile.roles.length > 0
+          ? partial.profile.roles
+          : d.profile.roles,
     },
-    links: { ...d.links, ...(partial.links ?? {}) },
+    links: {
+      ...d.links,
+      ...(partial.links ?? {}),
+      github: sanitizeHref(partial.links?.github ?? d.links.github),
+      linkedin: sanitizeHref(partial.links?.linkedin ?? d.links.linkedin),
+      twitter: sanitizeHref(partial.links?.twitter ?? d.links.twitter),
+      website: sanitizeHref(partial.links?.website ?? d.links.website),
+    },
     seo: {
       ...d.seo,
       ...(partial.seo ?? {}),
@@ -412,10 +452,22 @@ export function mergeSiteData(partial?: Partial<SiteData> | null): SiteData {
     facts: Array.isArray(partial.facts) ? partial.facts : d.facts,
     stats: Array.isArray(partial.stats) ? partial.stats : d.stats,
     services: Array.isArray(partial.services) ? partial.services : d.services,
-    projects: Array.isArray(partial.projects) ? partial.projects : d.projects,
+    projects: Array.isArray(partial.projects)
+      ? partial.projects.map((p) => ({
+          ...p,
+          github: p.github ? sanitizeHref(p.github) : "",
+          live: p.live ? sanitizeHref(p.live) : "",
+          previewImage: p.previewImage ? sanitizeHref(p.previewImage) : "",
+        }))
+      : d.projects,
     skills: Array.isArray(partial.skills) ? partial.skills : d.skills,
     experience: Array.isArray(partial.experience) ? partial.experience : d.experience,
-    certificates: Array.isArray(partial.certificates) ? partial.certificates : d.certificates,
+    certificates: Array.isArray(partial.certificates)
+      ? partial.certificates.map((c) => ({
+          ...c,
+          image: c.image ? sanitizeHref(c.image) : "",
+        }))
+      : d.certificates,
     qaLab: { ...d.qaLab, ...(partial.qaLab ?? {}) },
     sections: { ...d.sections, ...(partial.sections ?? {}) },
   };

@@ -1,5 +1,5 @@
 import { isAdminAuthenticated } from "@/lib/auth";
-import { getEnvStatus, getSiteData } from "@/lib/store";
+import { getEnvStatus, getSiteDataFresh } from "@/lib/store";
 import AdminLogin from "@/components/admin/AdminLogin";
 import AdminShell from "@/components/admin/AdminShell";
 import type { Metadata } from "next";
@@ -19,6 +19,6 @@ export default async function AdminPage() {
     return <AdminLogin passwordConfigured={env.adminPassword} mode={env.mode} />;
   }
 
-  const data = await getSiteData();
+  const data = await getSiteDataFresh();
   return <AdminShell initialData={data} env={env} />;
 }

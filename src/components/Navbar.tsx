@@ -1,10 +1,14 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import dynamic from "next/dynamic";
 import { Menu, Search, X } from "lucide-react";
-import CommandPalette from "@/components/CommandPalette";
 import ThemeToggle from "@/components/ThemeToggle";
 import type { SiteData } from "@/lib/types";
+
+const CommandPalette = dynamic(() => import("@/components/CommandPalette"), {
+  ssr: false,
+});
 
 export default function Navbar({ data }: { data: SiteData }) {
   const [open, setOpen] = useState(false);
@@ -129,7 +133,9 @@ export default function Navbar({ data }: { data: SiteData }) {
         )}
       </header>
 
-      <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} data={data} />
+      {paletteOpen && (
+        <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} data={data} />
+      )}
     </>
   );
 }

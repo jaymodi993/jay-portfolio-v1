@@ -1,6 +1,7 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
@@ -32,18 +33,24 @@ import {
 } from "lucide-react";
 import type { ContactMessage, EnvStatus, SiteData } from "@/lib/types";
 import ThemeToggle from "@/components/ThemeToggle";
-import ProjectsManager from "@/components/admin/ProjectsManager";
-import { MediaLibrary, MessagesInbox } from "@/components/admin/MediaAndInbox";
-import {
-  CertificatesEditor,
-  ExperienceEditor,
-  ProfileEditor,
-  SectionsQaEditor,
-  SeoEditor,
-  SkillsEditor,
-  ServicesFactsEditor,
-} from "@/components/admin/SectionsEditors";
 import { Panel } from "@/components/admin/ui";
+
+const TabLoader = () => (
+  <div className="flex items-center justify-center rounded-xl border border-slate-800 bg-slate-900/30 py-14 text-xs text-slate-400">
+    <Loader2 size={16} className="mr-2 animate-spin text-emerald-400" /> Loading editor...
+  </div>
+);
+
+const ProjectsManager = dynamic(() => import("@/components/admin/ProjectsManager"), { loading: TabLoader });
+const MediaLibrary = dynamic(() => import("@/components/admin/MediaAndInbox").then((m) => m.MediaLibrary), { loading: TabLoader });
+const MessagesInbox = dynamic(() => import("@/components/admin/MediaAndInbox").then((m) => m.MessagesInbox), { loading: TabLoader });
+const ProfileEditor = dynamic(() => import("@/components/admin/SectionsEditors").then((m) => m.ProfileEditor), { loading: TabLoader });
+const ExperienceEditor = dynamic(() => import("@/components/admin/SectionsEditors").then((m) => m.ExperienceEditor), { loading: TabLoader });
+const SkillsEditor = dynamic(() => import("@/components/admin/SectionsEditors").then((m) => m.SkillsEditor), { loading: TabLoader });
+const ServicesFactsEditor = dynamic(() => import("@/components/admin/SectionsEditors").then((m) => m.ServicesFactsEditor), { loading: TabLoader });
+const CertificatesEditor = dynamic(() => import("@/components/admin/SectionsEditors").then((m) => m.CertificatesEditor), { loading: TabLoader });
+const SectionsQaEditor = dynamic(() => import("@/components/admin/SectionsEditors").then((m) => m.SectionsQaEditor), { loading: TabLoader });
+const SeoEditor = dynamic(() => import("@/components/admin/SectionsEditors").then((m) => m.SeoEditor), { loading: TabLoader });
 
 type TabId =
   | "overview"
@@ -92,10 +99,13 @@ export default function AdminShell({
   const toastTimer = useRef<number | null>(null);
   const importRef = useRef<HTMLInputElement>(null);
 
-  const dirty = JSON.stringify(data) !== savedJson;
+  const dirty = useMemo(() => JSON.stringify(data) !== savedJson, [data, savedJson]);
+  const initializedInbox = useRef(false);
 
-  // Load inbox count & recent inquiries immediately on dashboard mount
+  // Load inbox count & recent inquiries on mount and when returning to Overview
   useEffect(() => {
+    if (initializedInbox.current && tab !== "overview") return;
+    initializedInbox.current = true;
     let active = true;
     fetch("/api/admin/messages", { cache: "no-store" })
       .then((r) => (r.ok ? r.json() : null))
@@ -301,11 +311,18 @@ export default function AdminShell({
                     setTab(id);
                     setMobileNav(false);
                   }}
-                  className={`flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-sm ${
+                  className={`flex w-full items-center justify-between rounded-lg px-3 py-2 text-sm ${
                     tab === id ? "bg-emerald-500/10 text-emerald-300" : "text-slate-400"
                   }`}
                 >
-                  <Icon size={16} /> {label}
+                  <span className="flex items-center gap-2.5">
+                    <Icon size={16} /> {label}
+                  </span>
+                  {id === "inbox" && unreadCount > 0 && (
+                    <span className="rounded-full bg-emerald-500 px-1.5 py-0.5 font-mono text-[10px] font-bold text-slate-950">
+                      {unreadCount}
+                    </span>
+                  )}
                 </button>
               ))}
             </div>

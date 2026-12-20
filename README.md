@@ -137,5 +137,5 @@ npx tsc --noEmit     # TypeScript check
 ## Contact
 
 - **Email:** [jaymodi993@gmail.com](mailto:jaymodi993@gmail.com)
-- **LinkedIn:** [linkedin.com/in/jaymodi-60965519a](https://www.linkedin.com/in/jaymodi-60965519a)
+- **LinkedIn:** [linkedin.com/in/jaymodi993](https://www.linkedin.com/in/jaymodi993)
 - **GitHub:** [github.com/jaymodi993](https://github.com/jaymodi993)

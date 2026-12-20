@@ -1,6 +1,8 @@
 import { randomUUID } from "crypto";
 import { mkdir, readdir, readFile, rm, stat, writeFile } from "fs/promises";
 import path from "path";
+import { cache } from "react";
+import { unstable_cache } from "next/cache";
 import { defaultSiteData, mergeSiteData } from "@/lib/default-data";
 import {
   getSupabaseConfig,
@@ -37,7 +39,7 @@ export function getEnvStatus(): EnvStatus {
   };
 }
 
-export async function getSiteData(): Promise<SiteData> {
+async function readSiteDataUncached(): Promise<SiteData> {
   const sb = getSupabaseConfig();
   if (sb.url && (sb.serviceKey || sb.anonKey)) {
     try {
@@ -54,6 +56,19 @@ export async function getSiteData(): Promise<SiteData> {
     return structuredClone(defaultSiteData);
   }
 }
+
+export const SITE_DATA_CACHE_TAG = "site-data";
+
+/** Always reads fresh data (deduplicated per request). Used by /admin and admin APIs. */
+export const getSiteDataFresh = cache(readSiteDataUncached);
+
+const getCachedSiteData = unstable_cache(readSiteDataUncached, ["site-data"], {
+  revalidate: 300,
+  tags: [SITE_DATA_CACHE_TAG],
+});
+
+/** Deduplicated per-request + cross-request tagged cache (purged instantly on /admin save). */
+export const getSiteData = cache(getCachedSiteData);
 
 export async function saveSiteData(input: Partial<SiteData>): Promise<{ data: SiteData; mode: StorageMode }> {
   const clean = mergeSiteData(input);
@@ -94,6 +109,40 @@ function safeFileName(original: string, ext: string): string {
   return `${Date.now()}-${base}${ext}`;
 }
 
+function hasValidFileSignature(buffer: Buffer, mime: string): boolean {
+  if (buffer.length < 4) return false;
+  switch (mime) {
+    case "image/jpeg":
+      return buffer[0] === 0xff && buffer[1] === 0xd8 && buffer[2] === 0xff;
+    case "image/png":
+      return (
+        buffer.length >= 8 &&
+        buffer[0] === 0x89 &&
+        buffer[1] === 0x50 &&
+        buffer[2] === 0x4e &&
+        buffer[3] === 0x47 &&
+        buffer[4] === 0x0d &&
+        buffer[5] === 0x0a &&
+        buffer[6] === 0x1a &&
+        buffer[7] === 0x0a
+      );
+    case "image/gif": {
+      const head = buffer.subarray(0, 6).toString("ascii");
+      return head === "GIF87a" || head === "GIF89a";
+    }
+    case "image/webp":
+      return (
+        buffer.length >= 12 &&
+        buffer.subarray(0, 4).toString("ascii") === "RIFF" &&
+        buffer.subarray(8, 12).toString("ascii") === "WEBP"
+      );
+    case "application/pdf":
+      return buffer.length >= 5 && buffer.subarray(0, 5).toString("ascii") === "%PDF-";
+    default:
+      return false;
+  }
+}
+
 export async function uploadMediaAsset(
   file: File,
   folderInput: string,
@@ -103,14 +152,17 @@ export async function uploadMediaAsset(
     throw new Error("Unsupported file type. Upload JPG, PNG, WEBP, GIF, or PDF.");
   }
   const maxBytes = file.type === "application/pdf" ? 10 * 1024 * 1024 : 5 * 1024 * 1024;
-  if (file.size > maxBytes) {
-    throw new Error(`File too large. Max size is ${file.type === "application/pdf" ? "10MB" : "5MB"}.`);
+  if (file.size <= 0 || file.size > maxBytes) {
+    throw new Error(`Invalid file size. Max size is ${file.type === "application/pdf" ? "10MB" : "5MB"}.`);
   }
 
   const folder = sanitizeFolder(folderInput);
   const filename = safeFileName(file.name, ext);
   const objectPath = `${folder}/${filename}`;
   const buffer = Buffer.from(await file.arrayBuffer());
+  if (!hasValidFileSignature(buffer, file.type)) {
+    throw new Error("File contents do not match the declared file type.");
+  }
   const mode = getStorageMode();
 
   if (mode === "supabase") {
@@ -186,15 +238,21 @@ export async function listMediaAssets(): Promise<{ assets: MediaAsset[]; mode: S
 
 export async function deleteMediaAsset(objectPath: string): Promise<void> {
   const normalized = objectPath.replace(/\\/g, "/").replace(/^\/+/, "");
-  if (!normalized || normalized.includes("..")) {
+  if (
+    !normalized ||
+    normalized.includes("..") ||
+    normalized.includes("\0") ||
+    /^[a-zA-Z]:/.test(normalized)
+  ) {
     throw new Error("Invalid media path.");
   }
   if (getStorageMode() === "supabase") {
     await sbDeleteMedia(normalized);
     return;
   }
-  const target = path.resolve(UPLOADS_DIR, normalized);
-  if (!target.startsWith(path.resolve(UPLOADS_DIR))) {
+  const uploadsRoot = path.resolve(UPLOADS_DIR);
+  const target = path.resolve(uploadsRoot, normalized);
+  if (!target.startsWith(uploadsRoot + path.sep)) {
     throw new Error("Invalid media path.");
   }
   await rm(target, { force: true });

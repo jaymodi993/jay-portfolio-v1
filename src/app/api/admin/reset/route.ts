@@ -1,7 +1,7 @@
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 import { NextResponse } from "next/server";
 import { isAdminAuthenticated } from "@/lib/auth";
-import { resetSiteData } from "@/lib/store";
+import { resetSiteData, SITE_DATA_CACHE_TAG } from "@/lib/store";
 
 export const dynamic = "force-dynamic";
 
@@ -11,6 +11,7 @@ export async function POST() {
   }
   try {
     const result = await resetSiteData();
+    revalidateTag(SITE_DATA_CACHE_TAG);
     revalidatePath("/");
     revalidatePath("/opengraph-image");
     revalidatePath("/icon");

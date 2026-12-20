@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { motion, useMotionValue, useReducedMotion, useSpring } from "framer-motion";
 import { Check, Copy, Download, Github, Linkedin, Mail, MapPin } from "lucide-react";
@@ -49,6 +49,13 @@ export default function Hero({ data }: { data: SiteData }) {
   const ry = useSpring(useMotionValue(0), { stiffness: 150, damping: 15 });
   const [cmd, setCmd] = useState<TermCmd>("whoami");
   const [copiedEmail, setCopiedEmail] = useState(false);
+  const copyTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current !== null) window.clearTimeout(copyTimerRef.current);
+    };
+  }, []);
 
   const icons = [
     { href: links.github, label: "GitHub", Icon: Github },
@@ -64,10 +71,11 @@ export default function Hero({ data }: { data: SiteData }) {
     .join(", ");
 
   async function copyEmail() {
+    if (copyTimerRef.current !== null) window.clearTimeout(copyTimerRef.current);
     try {
       await navigator.clipboard.writeText(links.email);
       setCopiedEmail(true);
-      window.setTimeout(() => setCopiedEmail(false), 1800);
+      copyTimerRef.current = window.setTimeout(() => setCopiedEmail(false), 1800);
     } catch {
       setCopiedEmail(false);
     }

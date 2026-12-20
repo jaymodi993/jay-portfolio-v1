@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowUpRight,
@@ -81,6 +81,13 @@ export default function Projects({
   const [view, setView] = useState<"grid" | "list">("grid");
   const [openId, setOpenId] = useState<string | null>(null);
   const [copiedId, setCopiedId] = useState<string | null>(null);
+  const copyTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current !== null) window.clearTimeout(copyTimerRef.current);
+    };
+  }, []);
 
   const shown = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -108,11 +115,12 @@ export default function Projects({
   }, [openId]);
 
   async function copyUrl(p: ProjectItem) {
+    if (copyTimerRef.current !== null) window.clearTimeout(copyTimerRef.current);
     const target = p.live || p.github || getDomainText(p);
     try {
       await navigator.clipboard.writeText(target);
       setCopiedId(p.id);
-      window.setTimeout(() => setCopiedId(null), 1600);
+      copyTimerRef.current = window.setTimeout(() => setCopiedId(null), 1600);
     } catch {
       setCopiedId(null);
     }
@@ -285,6 +293,8 @@ export default function Projects({
                         <img
                           src={p.previewImage}
                           alt={`${p.title} preview`}
+                          loading="lazy"
+                          decoding="async"
                           className="aspect-[16/9] w-full object-cover object-top transition duration-300 group-hover:scale-[1.02]"
                         />
                       ) : (
@@ -486,6 +496,7 @@ export default function Projects({
                 <img
                   src={selected.previewImage}
                   alt={`${selected.title} screenshot`}
+                  decoding="async"
                   className="mt-4 w-full rounded-xl border border-slate-800 object-cover"
                 />
               )}

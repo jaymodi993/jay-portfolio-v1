@@ -28,7 +28,8 @@ export async function fetchSiteDataEdge(): Promise<SiteData> {
         apikey: key,
         Authorization: `Bearer ${key}`,
       },
-      cache: "no-store",
+      next: { revalidate: 300 },
+      signal: AbortSignal.timeout(4000),
     });
     if (!res.ok) return defaultSiteData;
     const rows = (await res.json()) as Array<{ data?: Partial<SiteData> }>;

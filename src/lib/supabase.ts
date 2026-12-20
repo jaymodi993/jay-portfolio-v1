@@ -19,6 +19,7 @@ export async function sbGetSiteData(): Promise<Partial<SiteData> | null> {
   const res = await fetch(`${url}/rest/v1/portfolio_content?id=eq.main&select=data&limit=1`, {
     headers: { apikey: key, Authorization: `Bearer ${key}` },
     cache: "no-store",
+    signal: AbortSignal.timeout(5000),
   });
   if (!res.ok) {
     throw new Error(`Supabase read failed (${res.status}): ${await res.text()}`);
